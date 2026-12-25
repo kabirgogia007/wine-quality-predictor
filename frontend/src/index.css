@@ -24,3 +24,43 @@
 .card {
   @apply bg-dark-card border-l-4 border-burgundy p-6 rounded-r-lg shadow-xl;
 }
+
+:root { --gold:#efc58b }
+body, #root>div { background:radial-gradient(ellipse at 82% 27%,#481628,transparent 55%),#160f15 }
+nav,footer { background:#1b1119ed!important; backdrop-filter:blur(14px) }
+.text-gold,h1,h2,h3 { color:var(--gold) }
+.btn-primary { background:#962343; border:1px solid #db6e88; padding:.85rem 1.35rem; border-radius:999px }
+.hero { display:grid; grid-template-columns:1.3fr 1fr; align-items:center; gap:2rem; padding:2rem 4vw }
+.hero h1 { font-size:clamp(3.6rem,7vw,7.1rem); letter-spacing:-.055em; line-height:1.07; margin:1.3rem 0; color:#fff5e9 }
+.hero em { display:block; color:var(--gold) }
+.hero svg[viewBox="0 0 340 400"] { width:100%; max-height:54vh; animation:float 8s infinite ease-in-out }
+@keyframes float { 50% { transform:translateY(-7px) } }
+.stats { grid-column:1/-1; display:flex; justify-content:space-between; border-top:1px solid #ffffff28; padding-top:1.3rem; color:#d2bfbd; font-size:.82rem }
+.stats strong,.sample strong { display:block; font:2rem Georgia,serif; color:var(--gold) }
+.eyebrow { text-transform:uppercase; font-size:.68rem; font-weight:600; letter-spacing:.18em; color:#e9b28b }
+.panel,.sample { background:#271b23ee; border:1px solid #ffffff20; padding:1.25rem; border-radius:1.25rem }
+.sample { text-align:left; transition:.2s; font-size:.85rem }
+.sample[aria-pressed=true] { background:linear-gradient(120deg,#86203d,#49162e); border-color:#e9b28b }
+.sample strong { font-size:2.5rem; margin-top:.25rem }
+.sample small { font:1rem Inter,sans-serif; color:#eed8c0 }
+.hint { color:#c6b7c1; font-size:.8rem; line-height:1.6 }
+.preset { padding:.5rem .72rem; font-size:.8rem; border-radius:2rem; background:#513141 }
+.preset:hover { background:#80334d }
+.report { line-height:1.8 }
+.report h1 { font-size:2rem }
+.report h2 { margin:1.5rem 0 .5rem; font-size:1.3rem }
+.report li { list-style:disc; margin-left:1.5rem }
+.report a { text-decoration:underline }
+@media(max-width:720px) {
+  .hero { grid-template-columns:1fr; padding:0 .2rem; gap:1rem }
+  .hero svg[viewBox="0 0 340 400"] { height:230px }
+  .stats { font-size:.7rem }
+  .stats strong { font-size:1.55rem }
+  nav a { font-size:.8rem }
+}
+@media print {
+  nav,footer { display:none!important }
+  .report,.report * { color:black!important; background:white!important }
+  .report img { break-inside:avoid }
+}
+@media(prefers-reduced-motion:reduce){.hero svg{animation:none!important}}

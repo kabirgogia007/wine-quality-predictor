@@ -1,72 +1,30 @@
-
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight, Wine, Database, FileBarChart } from 'lucide-react';
+import { Link } from 'react-router-dom'
+import { ArrowRight, ChartNoAxesCombined } from 'lucide-react'
+import { motion as Motion } from 'framer-motion'
+import metrics from '../../../backend/metrics.json'
 
 export default function LandingPage() {
-    return (
-        <div className="flex flex-col items-center justify-center min-h-[80vh] text-center">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-                className="max-w-3xl"
-            >
-                <div className="mb-6 flex justify-center">
-                    <div className="w-24 h-24 rounded-full bg-burgundy/10 flex items-center justify-center border-2 border-gold/30">
-                        <Wine className="w-12 h-12 text-burgundy" />
-                    </div>
-                </div>
-
-                <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-gold to-yellow-600">
-                    VinoVeritas
-                </h1>
-                <p className="text-xl text-gray-400 mb-10 leading-relaxed">
-                    The intersection of rigorous data science and the art of winemaking.
-                    <br />Predict wine quality with precision using our advanced machine learning models.
-                </p>
-
-                <div className="flex flex-wrap gap-4 justify-center">
-                    <Link to="/predict" className="btn-primary flex items-center gap-2 text-lg px-8 py-3">
-                        Start Assessment <ArrowRight className="w-5 h-5" />
-                    </Link>
-                    <Link to="/dashboard" className="px-8 py-3 rounded-lg border border-gray-600 hover:border-gold hover:text-gold transition-colors text-gray-300">
-                        View Analytics
-                    </Link>
-                </div>
-            </motion.div>
-
-            <div className="mt-24 grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
-                <FeatureCard
-                    icon={Wine}
-                    title="Quality Prediction"
-                    desc="Instant analysis of physicochemical properties to estimate wine grade."
-                />
-                <FeatureCard
-                    icon={Database}
-                    title="Data Exploration"
-                    desc="Deep dive into dataset correlations and feature distributions."
-                />
-                <FeatureCard
-                    icon={FileBarChart}
-                    title="Automated Reporting"
-                    desc="Generate and view comprehensive PDF-style reports on the fly."
-                />
-            </div>
-        </div>
-    );
-}
-
-function FeatureCard({ icon: Icon, title, desc }) {
-    return (
-        <motion.div
-            whileHover={{ y: -5 }}
-            className="bg-dark-card p-6 rounded-xl border border-gray-800 hover:border-gold/30 transition-all"
-        >
-            <Icon className="w-10 h-10 text-burgundy mb-4" />
-            <h3 className="text-xl font-serif text-gold mb-2">{title}</h3>
-            <p className="text-gray-400 text-sm">{desc}</p>
-        </motion.div>
-    );
+  return <Motion.section initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:0.5}} className="hero">
+    <div>
+      <p className="eyebrow">01 / Vinho Verde · Portugal</p>
+      <h1>Wine, by the <em>numbers.</em></h1>
+      <p className="max-w-lg text-stone-300 leading-relaxed">Explore how eleven chemical measurements shape a model’s estimate of a wine’s sensory rating. Compare real samples or build your own.</p>
+      <div className="flex gap-4 items-center mt-7 flex-wrap">
+        <Link to="/predict" className="btn-primary flex items-center gap-3">Compare wines <ArrowRight size={18}/></Link>
+        <Link to="/dashboard" className="text-gold flex gap-2 items-center"><ChartNoAxesCombined size={17}/>See the data</Link>
+      </div>
+    </div>
+    <svg viewBox="0 0 340 400" aria-hidden="true">
+      <defs>
+        <linearGradient id="ruby" x2="0.25" y2="1"><stop stopColor="#ec6b80"/><stop offset=".5" stopColor="#8c1639"/><stop offset="1" stopColor="#400b20"/></linearGradient>
+        <clipPath id="glass"><path d="M96 69 C66 174 65 230 170 253 C275 230 274 174 244 69Z"/></clipPath>
+      </defs>
+      {[0,1,2,3,4,5,6].map(i=><ellipse key={i} cx="170" cy="185" rx={150-i*9} ry={150-i*9} fill="none" stroke="#ffce8c" opacity=".13"/>)}
+      <g clipPath="url(#glass)"><path d="M55 155 Q109 115 168 154 T281 146 V265 H50Z" fill="url(#ruby)"/>
+        <path d="M49 166 Q130 194 204 148 T280 155 V265 H50Z" fill="url(#ruby)" opacity=".75"/></g>
+      <g fill="none" stroke="#ffdda5" strokeWidth="2"><path d="M96 69 C66 174 65 230 170 253 C275 230 274 174 244 69Z M170 253V340 M170 323Q170 344 115 350H225Q170 344 170 323"/>
+      <path d="M108 89 Q94 142 96 164" strokeLinecap="round" strokeWidth="5" opacity=".65"/></g>
+    </svg>
+    <div className="stats">{[[metrics.train+metrics.test,'Samples'],[metrics.test,'Test cases'],[metrics.mae.toFixed(3),'Mean error · MAE']].map(([value,label])=><div key={label}><strong>{value}</strong>{label}</div>)}</div>
+  </Motion.section>
 }

@@ -1,11 +1,11 @@
 
-import React from 'react';
+import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import LandingPage from './pages/Landing';
 import Prediction from './pages/Prediction';
 import Dashboard from './pages/Dashboard';
-import ReportDocs from './pages/Report';
+const ReportDocs = lazy(() => import('./pages/Report'));
 
 function App() {
   return (
@@ -14,7 +14,7 @@ function App() {
         <Route index element={<LandingPage />} />
         <Route path="predict" element={<Prediction />} />
         <Route path="dashboard" element={<Dashboard />} />
-        <Route path="report" element={<ReportDocs />} />
+        <Route path="report" element={<Suspense fallback={<p>Loading report…</p>}><ReportDocs /></Suspense>} />
       </Route>
     </Routes>
   );

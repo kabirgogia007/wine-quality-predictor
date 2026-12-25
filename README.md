@@ -1,64 +1,37 @@
-# 🍷 VinoVeritas - Wine Quality Prediction System
+# VinoVeritas
 
-A full-stack machine learning application predicting wine quality with a premium, wine-themed interface.
-Transformed from a simple script to a robust React + FastAPI architecture.
+[Try the wine comparison lab](https://kabirgogia007.github.io/wine-quality-predictor/)
 
-## Project Structure
+Pick two real samples, adjust their chemistry and compare predicted sensory ratings. Each sensitivity shows the score change when one value is replaced by its training median. Effects can overlap. The browser evaluates the exported regression trees locally, so the public site needs no API key or running server.
 
-```
-Wine Quality Prediction/
-├── backend/                 # FastAPI Server & ML Logic
-│   ├── server.py            # API Endpoints (/predict, /eda, /report)
-│   ├── train_model.py       # Model training script
-│   ├── eda_plots.py         # Visualization generator
-│   ├── generate_report.py   # Report generator
-│   └── ...artifacts         # (.joblib, .json, .png)
-│
-└── frontend/                # React + Vite Application
-    ├── src/
-    │   ├── components/      # UI Components (Layout, etc.)
-    │   ├── pages/           # Pages (Landing, Predict, Dashboard, Report)
-    │   └── ...
-    └── ...
-```
+## Browser app
 
-## Setup & Installation
+From the repository root, use Node 22.12+ and npm.
 
-### 1. Backend Setup
-Navigate to the backend directory and install Python dependencies.
-```bash
-cd backend
-pip install -r requirements.txt
-```
-**Run the Server:**
-```bash
-uvicorn server:app --reload
-```
-The API will run at `http://localhost:8000`.
-
-### 2. Frontend Setup
-Navigate to the frontend directory and install Node dependencies.
-```bash
+```sh
 cd frontend
-npm install
-```
-**Run the Client:**
-```bash
+npm ci
+npm test
 npm run dev
 ```
-The App will run at `http://localhost:5173`.
 
-## Usage Flow
-1. **Train Model**: If not done, run `python train_model.py` in `backend/`.
-2. **Generate Plots**: Run `python eda_plots.py` in `backend/`.
-3. **Start App**: Launch both server and client.
-4. **Predict**: Use the form to get real-time quality assessments.
-5. **Analyze**: View EDA plots in the Dashboard.
-6. **Report**: Check the generated markdown report in the App.
+Use the URL printed by Vite. For a production preview, run `npm run build` followed by `npm run preview`. Keep the sibling backend directory because the build imports its numeric model, charts and report.
 
-## Tech Stack
-- **Frontend**: React, Vite, TailwindCSS, Framer Motion, Axios.
-- **Backend**: FastAPI, Scikit-Learn, Pandas, Joblib.
-- **Design**: "Burgundy & Gold" premium aesthetic.
+## Optional Python API
 
+From a second terminal at the repository root, use Python 3.12 in a virtual environment.
 
+```sh
+cd backend
+python -m pip install -r requirements.txt
+python -m unittest -v
+python -m uvicorn server:app --reload
+```
+
+Open [API docs](http://localhost:8000/docs). GET /features returns the inputs, ranges and samples. POST /predict takes a JSON object with a features dictionary of all eleven measurements. Use `python -m streamlit run streamlit_app.py` for the alternative Python UI.
+
+## Reproduce the model
+
+In backend, run `python train_model.py` to download the UCI archive, verify its checksum and regenerate model.json, feature_names.json, metrics.json and the report. You can pass a local archive path instead. Retraining overwrites those artifacts. The script compares every exported prediction with scikit-learn. Rebuild the frontend after training.
+
+The two tables contain 6,497 samples. A seeded group split keeps duplicate measurement vectors out of the opposite partition. The model uses histogram gradient boosting. [Report and attribution](backend/Wine_Quality_Report.md) includes held-out errors and a median baseline. A prediction is a statistical estimate for Vinho Verde, not a tasting assessment.

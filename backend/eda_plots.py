@@ -2,7 +2,7 @@
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
-from ucimlrepo import fetch_ucirepo
+from train_model import dataset
 import os
 
 # Set style
@@ -12,10 +12,7 @@ plt.rcParams.update({'figure.max_open_warning': 0})
 def fetch_data():
     """Fetch wine quality dataset."""
     print("Fetching data for EDA...")
-    wine_quality = fetch_ucirepo(id=186)
-    df = wine_quality.data.features.copy()
-    df['quality'] = wine_quality.data.targets
-    return df
+    return dataset()
 
 def plot_histograms(df):
     """Plot histograms for all features."""

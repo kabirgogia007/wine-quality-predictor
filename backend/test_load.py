@@ -1,13 +1,10 @@
-import joblib
-import sys
+import unittest
+from model import load_model, predict
 
-try:
-    print("Loading model...")
-    model = joblib.load("best_model_wine_quality.joblib")
-    print("Model loaded successfully.")
-    print(f"Model type: {type(model)}")
-except Exception as e:
-    print(f"ERROR: {e}")
-    # Print full traceback
-    import traceback
-    traceback.print_exc()
+
+class PortableModel(unittest.TestCase):
+    def test_samples(self):
+        m = load_model()
+        self.assertIs(m, load_model())
+        for row, target in zip(m["samples"], m["sample_scores"]):
+            self.assertAlmostEqual(predict(row), target)
